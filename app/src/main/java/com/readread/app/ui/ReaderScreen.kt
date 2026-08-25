@@ -409,7 +409,7 @@ private fun BoxWithConstraintsInstance(
                     }
                 )
 
-                AnimatedVisibility(
+                androidx.compose.animation.AnimatedVisibility(
                     visible = panel == Panel.NONE && menuPara == null,
                     modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 16.dp),
                     enter = fadeIn(),
