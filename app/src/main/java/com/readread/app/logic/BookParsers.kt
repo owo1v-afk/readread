@@ -164,7 +164,7 @@ object BookParsers {
 
     private fun extractHtml(data: ByteArray): Chapter? {
         val raw = decode(data)
-        val titleMatch = Regex("<h[1-4][^>]*>(.*?)</h[1-4]>", RegexOption.DOT_MATCHES_ALL or RegexOption.IGNORE_CASE).find(raw)
+        val titleMatch = Regex("<h[1-4][^>]*>(.*?)</h[1-4]>", setOf(RegexOption.DOT_MATCHES_ALL, RegexOption.IGNORE_CASE)).find(raw)
         val chapTitle = titleMatch?.groupValues?.get(1)?.let(::stripTags)?.replace(Regex("\\s+"), " ")?.trim()?.take(120)
 
         var s = raw

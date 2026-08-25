@@ -1,6 +1,7 @@
 package com.readread.app.ui
 
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
@@ -34,14 +35,6 @@ private fun DrawScope.strokeP(s: Float, color: Color, w: Float = SW, build: Path
     p.build()
     withTransform({ scale(s, s, pivot = Offset.Zero) }) {
         drawPath(p, color, style = Stroke(width = w, cap = StrokeCap.Round, join = StrokeJoin.Round))
-    }
-}
-
-private fun DrawScope.fillP(s: Float, color: Color, build: Path.() -> Unit) {
-    val p = Path()
-    p.build()
-    withTransform({ scale(s, s, pivot = Offset.Zero) }) {
-        drawPath(p, color)
     }
 }
 
@@ -82,27 +75,31 @@ fun IconSliders(size: Dp = 24.dp, tint: Color, modifier: Modifier = Modifier) = 
 @Composable
 fun IconQuote(size: Dp = 24.dp, tint: Color, modifier: Modifier = Modifier) = RIcon(size, tint, modifier) { s ->
     strokeP(s, tint) {
-        moveTo(10.5f, 7f)
-        lineTo(7.5f, 7f)
-        arcTo(1.5f, 1.5f, 0f, false, false, 6f, 8.5f)
-        lineTo(6f, 11.5f)
-        arcTo(1.5f, 1.5f, 0f, false, false, 7.5f, 13f)
-        lineTo(9f, 13f)
-        lineTo(9f, 13.5f)
-        arcTo(2.5f, 2.5f, 0f, false, true, 6.5f, 16f)
-        lineTo(6.5f, 18f)
-        arcTo(4.5f, 4.5f, 0f, false, false, 11f, 13.5f)
+        moveTo(10.5f, 6.5f)
+        lineTo(8f, 6.5f)
+        quadraticBezierTo(6.5f, 6.5f, 6.5f, 8f)
+        lineTo(6.5f, 10.5f)
+        quadraticBezierTo(6.5f, 12f, 8f, 12f)
+        lineTo(9f, 12f)
+        lineTo(9f, 12.5f)
+        quadraticBezierTo(9f, 16f, 5.5f, 17.5f)
+        lineTo(6f, 18.5f)
+        quadraticBezierTo(11f, 16.5f, 11f, 11f)
+        lineTo(11f, 8f)
+        quadraticBezierTo(11f, 6.5f, 9.5f, 6.5f)
         close()
-        moveTo(18f, 7f)
-        lineTo(15f, 7f)
-        arcTo(1.5f, 1.5f, 0f, false, false, 13.5f, 8.5f)
-        lineTo(13.5f, 11.5f)
-        arcTo(1.5f, 1.5f, 0f, false, false, 15f, 13f)
-        lineTo(16.5f, 13f)
-        lineTo(16.5f, 13.5f)
-        arcTo(2.5f, 2.5f, 0f, false, true, 14f, 16f)
-        lineTo(14f, 18f)
-        arcTo(4.5f, 4.5f, 0f, false, false, 18.5f, 13.5f)
+        moveTo(18f, 6.5f)
+        lineTo(15.5f, 6.5f)
+        quadraticBezierTo(14f, 6.5f, 14f, 8f)
+        lineTo(14f, 10.5f)
+        quadraticBezierTo(14f, 12f, 15.5f, 12f)
+        lineTo(16.5f, 12f)
+        lineTo(16.5f, 12.5f)
+        quadraticBezierTo(16.5f, 16f, 13f, 17.5f)
+        lineTo(13.5f, 18.5f)
+        quadraticBezierTo(18.5f, 16.5f, 18.5f, 11f)
+        lineTo(18.5f, 8f)
+        quadraticBezierTo(18.5f, 6.5f, 17f, 6.5f)
         close()
     }
 }
@@ -186,9 +183,9 @@ fun IconUpload(size: Dp = 24.dp, tint: Color, modifier: Modifier = Modifier) = R
         moveTo(12f, 15.5f); lineTo(12f, 4f)
         moveTo(7.5f, 8f); lineTo(12f, 3.5f); lineTo(16.5f, 8f)
         moveTo(4.5f, 14.5f); lineTo(4.5f, 18.5f)
-        arcTo(2f, 2f, 0f, false, false, 6.5f, 20.5f)
+        quadraticBezierTo(4.5f, 20.5f, 6.5f, 20.5f)
         lineTo(17.5f, 20.5f)
-        arcTo(2f, 2f, 0f, false, false, 19.5f, 18.5f)
+        quadraticBezierTo(19.5f, 20.5f, 19.5f, 18.5f)
         lineTo(19.5f, 14.5f)
     }
 }
@@ -197,15 +194,15 @@ fun IconUpload(size: Dp = 24.dp, tint: Color, modifier: Modifier = Modifier) = R
 fun IconBookOpen(size: Dp = 24.dp, tint: Color, modifier: Modifier = Modifier) = RIcon(size, tint, modifier) { s ->
     strokeP(s, tint) {
         moveTo(3.5f, 4f); lineTo(8.5f, 4f)
-        arcTo(3.5f, 3.5f, 0f, false, true, 12f, 7.5f)
+        quadraticBezierTo(12f, 4.5f, 12f, 7.5f)
         lineTo(12f, 20f)
-        arcTo(3f, 3f, 0f, false, false, 9f, 17f)
+        quadraticBezierTo(12f, 17f, 9f, 17f)
         lineTo(3.5f, 17f)
         close()
         moveTo(20.5f, 4f); lineTo(15.5f, 4f)
-        arcTo(3.5f, 3.5f, 0f, false, false, 12f, 7.5f)
+        quadraticBezierTo(12f, 4.5f, 12f, 7.5f)
         lineTo(12f, 20f)
-        arcTo(3f, 3f, 0f, false, true, 15f, 17f)
+        quadraticBezierTo(12f, 17f, 15f, 17f)
         lineTo(20.5f, 17f)
         close()
     }
@@ -217,11 +214,11 @@ fun IconList(size: Dp = 24.dp, tint: Color, modifier: Modifier = Modifier) = RIc
         moveTo(8f, 6f); lineTo(20f, 6f)
         moveTo(8f, 12f); lineTo(20f, 12f)
         moveTo(8f, 18f); lineTo(20f, 18f)
-        fillP(s, tint) {
-            addCircle(Offset(4.2f, 6f), 1.25f)
-            addCircle(Offset(4.2f, 12f), 1.25f)
-            addCircle(Offset(4.2f, 18f), 1.25f)
-        }
+    }
+    withTransform({ scale(s, s, pivot = Offset.Zero) }) {
+        drawCircle(tint, radius = 1.25f, center = Offset(4.2f, 6f))
+        drawCircle(tint, radius = 1.25f, center = Offset(4.2f, 12f))
+        drawCircle(tint, radius = 1.25f, center = Offset(4.2f, 18f))
     }
 }
 

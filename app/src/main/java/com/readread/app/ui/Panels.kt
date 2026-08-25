@@ -83,9 +83,9 @@ fun TypePanel(store: Store, settings: Settings) {
                     val ext = fname.substringAfterLast('.', "")
                     val label = fname.removeSuffix(".$ext").take(16)
                     Chip(label, settings.fontFamily == "f:$fname", trailing = {
-                        CircleIconButton({ t, m -> IconClose(13.dp, t, m) }, c.textMuted, size = 26) {
+                        CircleIconButton({ t, m -> IconClose(13.dp, t, m) }, c.textMuted, size = 26, onClick = {
                             store.removeFont(fname)
-                        }
+                        })
                     }) {
                         store.editSettings { it.copy(fontFamily = "f:$fname") }
                     }
@@ -95,15 +95,15 @@ fun TypePanel(store: Store, settings: Settings) {
             Spacer(Modifier.height(15.dp))
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text("Размер шрифта", fontSize = 13.sp, fontWeight = FontWeight.Medium, color = c.text, modifier = Modifier.weight(1f))
-                CircleIconButton({ t, m -> IconMinus(18.dp, t, m) }, c.text, size = 34, bg = c.surfaceAlt) {
+                CircleIconButton({ t, m -> IconMinus(18.dp, t, m) }, c.text, size = 34, bg = c.surfaceAlt, onClick = {
                     store.editSettings { it.copy(fontSize = (it.fontSize - 0.5f).coerceAtLeast(13f)) }
-                }
+                })
                 Spacer(Modifier.width(10.dp))
                 Text("${settings.fontSize.toInt()}", fontSize = 14.sp, fontWeight = FontWeight.Bold, color = c.accent, modifier = Modifier.width(30.dp), textAlign = androidx.compose.ui.text.style.TextAlign.Center)
                 Spacer(Modifier.width(10.dp))
-                CircleIconButton({ t, m -> IconPlus(18.dp, t, m) }, c.text, size = 34, bg = c.surfaceAlt) {
+                CircleIconButton({ t, m -> IconPlus(18.dp, t, m) }, c.text, size = 34, bg = c.surfaceAlt, onClick = {
                     store.editSettings { it.copy(fontSize = (it.fontSize + 0.5f).coerceAtMost(30f)) }
-                }
+                })
             }
 
             Spacer(Modifier.height(13.dp))

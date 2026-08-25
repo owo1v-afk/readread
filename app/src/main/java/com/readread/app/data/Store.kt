@@ -77,8 +77,9 @@ class Store private constructor(ctx: Context) {
 
     fun today(): String = LocalDate.now().toString()
 
-    fun importBook(uri: Uri): Result<Book> = try {
+    fun importBook(uri: Uri): Result<Book> {
         _busy.value = true
+        try {
         val resolver = appCtx.contentResolver
         var name = "book.txt"
         resolver.query(uri, arrayOf(android.provider.OpenableColumns.DISPLAY_NAME), null, null, null)?.use { c ->
@@ -120,11 +121,12 @@ class Store private constructor(ctx: Context) {
             addedAt = System.currentTimeMillis()
         )
         update { d -> d.copy(books = listOf(book) + d.books) }
-        Result.success(book)
-    } catch (e: Exception) {
-        Result.failure(e)
-    } finally {
-        _busy.value = false
+        return Result.success(book)
+        } catch (e: Exception) {
+            return Result.failure(e)
+        } finally {
+            _busy.value = false
+        }
     }
 
     fun deleteBook(id: String) {
@@ -145,7 +147,6 @@ class Store private constructor(ctx: Context) {
                     if (it.id == id) it.copy(
                         chapterIndex = chapter,
                         charOffset = offset,
-                        lastPage = page,
                         progress = progress,
                         lastOpenedAt = System.currentTimeMillis()
                     ) else it
@@ -223,23 +224,25 @@ class Store private constructor(ctx: Context) {
         update { it.copy(settings = fn(it.settings)) }
     }
 
-    fun importFont(name: String, bytes: ByteArray): Result<String> = try {
+    fun importFont(name: String, bytes: ByteArray): Result<String> {
         _busy.value = true
-        val ext = name.substringAfterLast('.', "ttf").lowercase()
-        if (ext !in setOf("ttf", "otf")) {
-            return Result.failure(Exception("Поддерживаются только TTF и OTF"))
+        try {
+            val ext = name.substringAfterLast('.', "ttf").lowercase()
+            if (ext !in setOf("ttf", "otf")) {
+                return Result.failure(Exception("Поддерживаются только TTF и OTF"))
+            }
+            val fname = "${UUID.randomUUID()}.$ext"
+            File(fontsDir, fname).writeBytes(bytes)
+            editSettings { it.copy(fontFamily = "f:$fname", customFonts = it.customFonts + fname) }
+            return Result.success(fname)
+        } catch (e: Exception) {
+            return Result.failure(e)
+        } finally {
+            _busy.value = false
         }
-        val fname = "${UUID.randomUUID()}.$ext"
-        File(fontsDir, fname).writeBytes(bytes)
-        editSettings { it.copy(fontFamily = "f:$fname", customFonts = it.customFonts + fname) }
-        Result.success(fname)
-    } catch (e: Exception) {
-        Result.failure(e)
-    } finally {
-        _busy.value = false
     }
 
-    fun importFontFromUri(uri: Uri): Result<String> = try {
+    fun importFontFromUri(uri: Uri): Result<String> {
         val resolver = appCtx.contentResolver
         var name = "font.ttf"
         resolver.query(uri, arrayOf(android.provider.OpenableColumns.DISPLAY_NAME), null, null, null)?.use { c ->
@@ -250,9 +253,7 @@ class Store private constructor(ctx: Context) {
         }
         val bytes = resolver.openInputStream(uri)?.use { it.readBytes() }
             ?: return Result.failure(Exception("Не удалось открыть файл"))
-        importFont(name, bytes)
-    } catch (e: Exception) {
-        Result.failure(e)
+        return importFont(name, bytes)
     }
 
     fun removeFont(fname: String) {

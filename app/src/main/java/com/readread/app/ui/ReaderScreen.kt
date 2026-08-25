@@ -1,3 +1,5 @@
+@file:OptIn(ExperimentalFoundationApi::class)
+
 package com.readread.app.ui
 
 import android.widget.Toast
@@ -27,6 +29,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
@@ -190,6 +193,7 @@ fun ReaderScreen(
         setChapter = { chapter = it },
         book = book,
         store = store,
+        dark = dark,
         chapterTexts = chapterTexts,
         chapterTitles = chapterTitles,
         textStyle = textStyle,
@@ -217,6 +221,7 @@ private fun BoxWithConstraintsInstance(
     setChapter: (Int) -> Unit,
     book: Book,
     store: Store,
+    dark: Boolean,
     chapterTexts: List<List<String>>,
     chapterTitles: List<String>,
     textStyle: TextStyle,
@@ -477,14 +482,14 @@ private fun BoxWithConstraintsInstance(
                         ControlButton(label = "Aa", selected = panel == Panel.TYPE) {
                             panel = if (panel == Panel.TYPE) Panel.NONE else Panel.TYPE
                         }
-                        CircleIconButton({ t, m -> PaletteDot(t, m) }, c.text, size = 42) {
+                        CircleIconButton({ t, m -> PaletteDot(t, m) }, c.text, size = 42, onClick = {
                             panel = if (panel == Panel.COLOR) Panel.NONE else Panel.COLOR
-                        }
-                        CircleIconButton({ t, m -> IconList(21.dp, t, m) }, c.text, size = 42) {
+                        })
+                        CircleIconButton({ t, m -> IconList(21.dp, t, m) }, c.text, size = 42, onClick = {
                             panel = if (panel == Panel.TOC) Panel.NONE else Panel.TOC
-                        }
-                        CircleIconButton({ t, m -> IconChevronLeft(21.dp, t, m) }, c.textMuted, size = 42) { goPrevChapter() }
-                        CircleIconButton({ t, m -> IconChevronRight(21.dp, t, m) }, c.textMuted, size = 42) { goNextChapter() }
+                        })
+                        CircleIconButton({ t, m -> IconChevronLeft(21.dp, t, m) }, c.textMuted, size = 42, onClick = { goPrevChapter() })
+                        CircleIconButton({ t, m -> IconChevronRight(21.dp, t, m) }, c.textMuted, size = 42, onClick = { goNextChapter() })
                     }
                 }
 

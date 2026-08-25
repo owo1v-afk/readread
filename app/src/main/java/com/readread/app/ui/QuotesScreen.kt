@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -19,6 +20,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalClipboardManager
@@ -102,13 +104,13 @@ fun QuotesScreen(store: Store, onOpen: (String, Int) -> Unit) {
                                     val d = Instant.ofEpochMilli(q.createdAt).atZone(ZoneId.systemDefault()).toLocalDate().format(qdf)
                                     Text(d, fontSize = 11.sp, color = c.textMuted)
                                 }
-                                CircleIconButton({ t, m -> IconCopy(18.dp, t, m) }, c.accent, size = 34) {
+                                CircleIconButton({ t, m -> IconCopy(18.dp, t, m) }, c.accent, size = 34, onClick = {
                                     clipboard.setText(AnnotatedString(q.text))
                                     Toast.makeText(ctx, "Скопировано", Toast.LENGTH_SHORT).show()
-                                }
-                                CircleIconButton({ t, m -> IconTrash(17.dp, t, m) }, c.danger, size = 34) {
+                                })
+                                CircleIconButton({ t, m -> IconTrash(17.dp, t, m) }, c.danger, size = 34, onClick = {
                                     store.deleteQuote(q.id)
-                                }
+                                })
                             }
                         }
                     }

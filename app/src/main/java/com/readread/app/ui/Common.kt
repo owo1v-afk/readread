@@ -115,8 +115,8 @@ fun MetricCard(value: String, label: String, modifier: Modifier = Modifier) {
 fun Chip(
     label: String,
     selected: Boolean,
-    onClick: () -> Unit,
-    trailing: (@Composable () -> Unit)? = null
+    trailing: (@Composable () -> Unit)? = null,
+    onClick: () -> Unit
 ) {
     val c = appColors()
     val bg by animateColorAsState(

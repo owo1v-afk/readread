@@ -3,6 +3,7 @@ package com.readread.app.ui
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -110,9 +111,9 @@ fun SettingsScreen(store: Store) {
                             fname.removeSuffix(".$e")
                         }.take(14)
                         Chip(label, s.fontFamily == "f:$fname", trailing = {
-                            CircleIconButton({ t, m -> IconClose(13.dp, t, m) }, c.textMuted, size = 26) {
+                            CircleIconButton({ t, m -> IconClose(13.dp, t, m) }, c.textMuted, size = 26, onClick = {
                                 store.removeFont(fname)
-                            }
+                            })
                         }) {
                             store.editSettings { it.copy(fontFamily = "f:$fname") }
                         }
